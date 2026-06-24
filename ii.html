@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blood Bank Management System</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #f4f6f9;
+      font-family: "Segoe UI", sans-serif;
+    }
+    .navbar {
+      background: linear-gradient(45deg, #00416a, #009f4d);
+    }
+    .navbar-brand, .nav-link {
+      color: #fff !important;
+      font-weight: 500;
+    }
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(45deg, #ff002676, #ff001e7b);
+      color: white;
+      border-radius: 0 0 50px 50px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: bold;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      opacity: 0.9;
+    }
+    
+    .card-custom {
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+    .card-custom:hover {
+      transform: translateY(-8px);
+    }
+    .card-icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+      color: #0072ff;
+    }
+    .section-page {
+      display: none;
+      padding: 50px 20px;
+    }
+    footer {
+      margin-top: 50px;
+      background: #343a40;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      border-radius: 50px 50px 0 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#" onclick="showHome()"><i class="fa-solid fa-droplet"></i> Blood Bank</a>
+    <div class="navbar-nav ms-auto">
+      <a class="nav-link" href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <h1>Welcome to Blood Bank Management System</h1>
+  <p>Manage Donors, Patients, Employees, and Blood Stock efficiently</p>
+</section>
+
+<!-- Dashboard Cards -->
+<div id="dashboard" class="container my-5">
+  <div class="row g-4">
+    <div class="col-md-3">
+      <div class="card card-custom text-center p-4" onclick="showPage('donorPage')">
+        <i class="fa-solid fa-user-plus card-icon"></i>
+        <h5>Donor</h5>
+        <p>Register and manage blood donors.</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card card-custom text-center p-4" onclick="showPage('patientPage')">
+        <i class="fa-solid fa-hospital-user card-icon"></i>
+        <h5>Patient</h5>
+        <p>Handle patient requests for blood.</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card card-custom text-center p-4" onclick="showPage('employeePage')">
+        <i class="fa-solid fa-user-tie card-icon"></i>
+        <h5>Employee</h5>
+        <p>Maintain employee details & roles.</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card card-custom text-center p-4" onclick="showPage('bloodPage')">
+        <i class="fa-solid fa-prescription-bottle-medical card-icon"></i>
+        <h5>Blood Stock</h5>
+        <p>Track and update available blood stock.</p>
+      </div>
+    </div>
+    <!-- New Card for Employee: Patient Requests -->
+    <div class="col-md-3">
+      <div class="card card-custom text-center p-4" onclick="showPage('employeePatientRequestsPage')">
+        <i class="fa-solid fa-clipboard-list card-icon"></i>
+        <h5>Patient Requests</h5>
+        <p>View all pending and completed requests.</p>
+      </div>
+    </div>
+    <!-- Donated Blood Card -->
+    <div class="col-md-3">
+      <div class="card card-custom text-center p-4" onclick="showPage('donatedBloodPage')">
+        <i class="fa-solid fa-hand-holding-droplet card-icon"></i>
+        <h5>Donated Blood</h5>
+        <p>Track completed and pending blood donations.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Donor Page -->
+<div id="donorPage" class="section-page container">
+  <h2 class="mb-4"><i class="fa-solid fa-user-plus"></i> Donor Registration</h2>
+  <form id="donorForm" action="save_donor.php" method="POST">
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label class="form-label">Donor Name</label>
+        <input type="text" class="form-control" name="donor_name" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Gender</label>
+        <select class="form-select" name="gender" required>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-md-4">
+        <label class="form-label">Blood Group</label>
+        <select class="form-select" name="blood_group" required>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Contact No.</label>
+        <input type="text" class="form-control" name="contact" required>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Units Donated</label>
+        <input type="number" class="form-control" name="units_donated" min="1" required>
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label class="form-label">Date of Donation</label>
+        <input type="date" class="form-control" name="donation_date" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Address</label>
+        <input type="text" class="form-control" name="address" required>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Register Donor</button>
+  </form>
+</div>
+
+<!-- Patient Page -->
+<div id="patientPage" class="section-page container">
+  <h2 class="mb-4"><i class="fa-solid fa-hospital-user"></i> Patient Request</h2>
+  <form id="patientForm" action="save_patient.php" method="POST">
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label class="form-label">Patient Name</label>
+        <input type="text" class="form-control" name="patient_name" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Gender</label>
+        <select class="form-select" name="gender" required>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-4">
+        <label class="form-label">Blood Group</label>
+        <select class="form-select" name="blood_group" required>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Units Required</label>
+        <input type="number" class="form-control" name="units_required" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Contact No.</label>
+        <input type="text" class="form-control" name="contact" required>
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-12">
+        <label class="form-label">Address</label>
+        <input type="text" class="form-control" name="address" required>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-success">Request Blood</button>
+  </form>
+</div>
+
+<!-- Employee Page -->
+<div id="employeePage" class="section-page container">
+  <h2 class="mb-4"><i class="fa-solid fa-user-tie"></i> Employee Registration</h2>
+  <form id="employeeForm" action="save_employee.php" method="POST">
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label class="form-label">Employee Name</label>
+        <input type="text" class="form-control" name="emp_name" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Contact No.</label>
+        <input type="text" class="form-control" name="contact" required>
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label class="form-label">Role</label>
+        <select class="form-select" name="role" required>
+          <option value="Admin">Admin</option>
+          <option value="Staff">Staff</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" name="email" required>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-info">Register Employee</button>
+  </form>
+</div>
+
+<!-- Blood Page -->
+<div id="bloodPage" class="section-page container">
+  <h2 class="mb-4"><i class="fa-solid fa-prescription-bottle-medical"></i> Blood Stock</h2>
+
+  <!-- Manual Blood Stock Management -->
+  <div class="mb-4">
+    <h4>Manage Blood Stock</h4>
+    <form id="bloodStockForm" action="save_blood.php" method="POST" class="row g-3">
+      <div class="col-md-4">
+        <input type="text" class="form-control" placeholder="Blood Bag No." required name="blood_bag_no">
+      </div>
+      <div class="col-md-4">
+        <select class="form-select" name="blood_type" required>
+          <option value="">Select Blood Type</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <select class="form-select" name="status" required>
+          <option value="Available">Available</option>
+          <option value="Issued">Issued</option>
+        </select>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary">Add / Update Blood</button>
+      </div>
+    </form>
+  </div>
+
+  <table class="table table-striped table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>Blood Bag No.</th>
+        <th>Blood Type</th>
+        <th>Status</th>
+        <th>Added Date</th>
+      </tr>
+    </thead>
+    <tbody id="bloodStockTable">
+      <!-- Populated dynamically -->
+    </tbody>
+  </table>
+</div>
+
+<!-- Employee Patient Requests Page -->
+<div id="employeePatientRequestsPage" class="section-page container">
+  <h2 class="mb-4"><i class="fa-solid fa-clipboard-list"></i> Patient Requests</h2>
+  <table class="table table-striped table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>Patient Name</th>
+        <th>Blood Group</th>
+        <th>Units Required</th>
+        <th>Contact</th>
+        <th>Address</th>
+        <th>Status</th>
+        <th>Request Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="patientRequestTable">
+      <!-- Populated dynamically -->
+    </tbody>
+  </table>
+</div>
+
+<!-- Donated Blood Page -->
+<div id="donatedBloodPage" class="section-page container">
+  <h2 class="mb-4"><i class="fa-solid fa-hand-holding-droplet"></i> Donated Blood</h2>
+  <table class="table table-striped table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>Donor Name</th>
+        <th>Blood Group</th>
+        <th>Date of Donation</th>
+        <th>Units Donated</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="donatedBloodTable">
+      <!-- Populated dynamically -->
+    </tbody>
+  </table>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2025 Blood Bank Management System | Designed with ❤️ using Bootstrap</p>
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Navigation functions
+function showPage(pageId) {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("dashboard").style.display = "none";
+  document.querySelectorAll(".section-page").forEach(s => s.style.display = "none");
+  document.getElementById(pageId).style.display = "block";
+
+  if(pageId === "employeePatientRequestsPage") loadPatientRequests();
+  if(pageId === "donatedBloodPage") loadDonatedBlood();
+  if(pageId === "bloodPage") loadBloodStock();
+  
+  window.scrollTo(0,0);
+}
+
+function showHome() {
+  document.getElementById("home").style.display = "block";
+  document.getElementById("dashboard").style.display = "block";
+  document.querySelectorAll(".section-page").forEach(s => s.style.display = "none");
+  window.scrollTo(0,0);
+}
+
+// Load patient requests from database
+async function loadPatientRequests() {
+  try {
+    const response = await fetch('get_patient_requests.php');
+    const requests = await response.json();
+    
+    const tableBody = document.getElementById("patientRequestTable");
+    tableBody.innerHTML = "";
+    
+    requests.forEach(req => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${req.patient_name}</td>
+        <td>${req.blood_group}</td>
+        <td>${req.units_required}</td>
+        <td>${req.contact}</td>
+        <td>${req.address}</td>
+        <td>${req.status}</td>
+        <td>${new Date(req.requested_at).toLocaleDateString()}</td>
+        <td>
+          ${req.status === "Pending" ? 
+            `<button class="btn btn-success btn-sm" onclick="updateStatus('patient', ${req.patient_id}, 'Completed')">
+              Issue Blood
+            </button>` : 
+            '<span class="badge bg-success">Completed</span>'
+          }
+        </td>
+      `;
+      tableBody.appendChild(row);
+    });
+  } catch (error) {
+    console.error('Error loading patient requests:', error);
+  }
+}
+
+// Load donated blood from database
+async function loadDonatedBlood() {
+  try {
+    const response = await fetch('get_donated_blood.php');
+    const donations = await response.json();
+    
+    const tableBody = document.getElementById("donatedBloodTable");
+    tableBody.innerHTML = "";
+    
+    donations.forEach(donation => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${donation.donor_name || 'N/A'}</td>
+        <td>${donation.blood_group}</td>
+        <td>${donation.donation_date}</td>
+        <td>${donation.units}</td>
+        <td>${donation.status}</td>
+        <td>
+          ${donation.status === "Pending" ? 
+            `<button class="btn btn-success btn-sm" onclick="updateStatus('donation', ${donation.donation_id}, 'Completed')">
+              Mark Completed
+            </button>` : 
+            '<span class="badge bg-success">Completed</span>'
+          }
+        </td>
+      `;
+      tableBody.appendChild(row);
+    });
+  } catch (error) {
+    console.error('Error loading donated blood:', error);
+  }
+}
+
+// Load blood stock from database
+async function loadBloodStock() {
+  try {
+    const response = await fetch('get_blood_stock.php');
+    const stock = await response.json();
+    
+    const tableBody = document.getElementById("bloodStockTable");
+    tableBody.innerHTML = "";
+    
+    stock.forEach(item => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${item.blood_bag_no}</td>
+        <td>${item.blood_type}</td>
+        <td>
+          <span class="badge ${item.status === 'Available' ? 'bg-success' : 'bg-warning'}">
+            ${item.status}
+          </span>
+        </td>
+        <td>${new Date(item.added_at).toLocaleDateString()}</td>
+      `;
+      tableBody.appendChild(row);
+    });
+  } catch (error) {
+    console.error('Error loading blood stock:', error);
+  }
+}
+
+// Update status function
+async function updateStatus(type, id, status) {
+  try {
+    const formData = new FormData();
+    formData.append('type', type);
+    formData.append('id', id);
+    formData.append('status', status);
+    
+    const response = await fetch('update_status.php', {
+      method: 'POST',
+      body: formData
+    });
+    
+    if (response.ok) {
+      alert(`Status updated to ${status}`);
+      if (type === 'patient') loadPatientRequests();
+      if (type === 'donation') loadDonatedBlood();
+    } else {
+      alert('Error updating status');
+    }
+  } catch (error) {
+    console.error('Error updating status:', error);
+    alert('Error updating status');
+  }
+}
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', function() {
+  showHome();
+});
+</script>
+</body>
+</html>

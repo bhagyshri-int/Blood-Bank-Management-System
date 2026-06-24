@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<title>Add Employee</title>
+
+<style>
+body { margin:0; font-family:'Segoe UI'; background:linear-gradient(to right,#e3f2fd,#fce4ec); }
+header { background:#c62828; color:white; padding:15px; text-align:center; }
+.container { width:400px; margin:40px auto; background:white; padding:25px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+label { font-weight:bold; display:block; margin-top:10px; }
+input,select { width:100%; padding:8px; margin-top:5px; border-radius:5px; border:1px solid #ccc; }
+button { width:100%; margin-top:15px; padding:10px; background:#1976d2; color:white; border:none; border-radius:5px; }
+.back { background:#777; }
+</style>
+</head>
+
+<body>
+
+<header>Add Employee</header>
+
+<div class="container">
+
+<form action="save_employee.php" method="POST">
+
+<label>Name</label>
+<input type="text" name="emp_name" required>
+
+<label>Contact</label>
+<input type="text" name="contact">
+
+<label>Role</label>
+<select name="role">
+<option>Admin</option>
+<option>Staff</option>
+</select>
+
+<label>Email</label>
+<input type="email" name="email">
+
+<button type="submit">Submit</button>
+
+</form>
+
+<button class="back" onclick="location.href='menu.html'">Back</button>
+
+</div>
+
+</body>
+</html>

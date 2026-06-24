@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blood Bank Management System</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(to right, #b71c1c, #e53935);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+/* GRID */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    padding: 30px;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+/* TITLE */
+.card h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* ICON */
+.card::before {
+    content: "🩸";
+    font-size: 30px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(to right, #1976d2, #0d47a1);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: linear-gradient(to right, #0d47a1, #002171);
+}
+
+/* CARD COLORS */
+.insert { border-left: 6px solid #4caf50; }
+.view { border-left: 6px solid #2196f3; }
+.advanced { border-left: 6px solid #9c27b0; }
+.update { border-left: 6px solid #ff9800; }
+.delete { border-left: 6px solid #e53935; }
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 15px;
+    font-size: 13px;
+    color: #555;
+}
+
+/* RESPONSIVE TEXT */
+@media(max-width:600px){
+    header { font-size: 22px; }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    🩸 Blood Bank Management System
+</header>
+
+<div class="container">
+
+<!-- INSERT -->
+<div class="card insert">
+    <h3>Insert Data</h3>
+    <button onclick="location.href='add_donor.html'">Add Donor</button>
+    <button onclick="location.href='add_patient.html'">Add Patient</button>
+    <button onclick="location.href='add_blood.html'">Add Blood Stock</button>
+    <button onclick="location.href='add_employee.html'">Add Employee</button>
+</div>
+
+<!-- VIEW -->
+<div class="card view">
+    <h3>View Data</h3>
+    <button onclick="location.href='get_donated_blood.php'">Donations (JOIN)</button>
+    <button onclick="location.href='get_patient_requests.php'">Patients (NESTED)</button>
+    <button onclick="location.href='get_blood_stock.php'">Stock (AGGREGATE)</button>
+</div>
+
+<!-- ADVANCED -->
+<div class="card advanced">
+    <h3>Advanced Features</h3>
+    <button onclick="location.href='view_donor_blood.php'">View (VIEW)</button>
+    <button onclick="location.href='function_report.php'">Report (FUNCTION)</button>
+    <button onclick="location.href='aggregate_report.php'">Aggregate (GROUP BY)</button>
+    <button onclick="location.href='set_union.php'">Set Operation (UNION)</button>
+    <button onclick="location.href='set_intersect.php'">Set Operation (INTERSECT)</button>
+    <button onclick="location.href='set_minus.php'">Set Operation (MINUS)</button>
+    <button onclick="location.href='procedure.php'">Stored Procedure</button>
+    <button onclick="location.href='cursor.php'">Cursor & Handler</button>
+</div>
+
+<!-- UPDATE -->
+<div class="card update">
+    <h3>Update / Trigger</h3>
+    <button onclick="location.href='update_status.php'">Update Status</button>
+</div>
+
+<!-- DELETE -->
+<div class="card delete">
+    <h3>Delete Data</h3>
+    <button onclick="location.href='delete_donor.php'">Delete Donor</button>
+    <button onclick="location.href='delete_patient.php'">Delete Patient</button>
+    <button onclick="location.href='delete_blood.php'">Delete Blood Stock</button>
+    <button onclick="location.href='delete_employee.php'">Delete Employee</button>
+</div>
+
+</div>
+
+<footer>
+    DBMS Project | Modern GUI Interface
+</footer>
+
+</body>
+</html>
